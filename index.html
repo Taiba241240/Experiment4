@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Movie Showcase</title>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: sans-serif;
+            background: linear-gradient(135deg, #1e1e2f, #2b5876);
+            color: white;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 30px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            width: 350px;
+            margin: 30px auto;
+            padding: 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            backdrop-filter: blur(10px);
+        }
+
+        img {
+            width: 100%;
+            border-radius: 15px;
+            transition: 0.4s ease;
+        }
+
+        .details {
+            margin-top: 15px;
+        }
+
+        button {
+            margin: 8px;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 25px;
+            background: #ff4b2b;
+            color: white;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            background: #ff416c;
+            transform: scale(1.05);
+        }
+
+        .effect-btn {
+            background: #00c9a7;
+        }
+
+        .effect-btn:hover {
+            background: #00b894;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🎬 Online Movie Showcase</h1>
+
+<div class="container">
+    <img id="movieImage" src="image.png" alt="Movie Poster">
+
+    <div class="details">
+        <h2 id="movieTitle">Select a Movie</h2>
+        <p id="movieGenre">Genre: -</p>
+        <p id="movieRating">Rating: -</p>
+    </div>
+</div>
+
+<div>
+    <button onclick="changeMovie('interstellar')">Interstellar</button>
+    <button onclick="changeMovie('avatar')">Avatar</button>
+    <button onclick="changeMovie('joker')">Joker</button>
+</div>
+
+<div>
+    <button class="effect-btn" id="hideBtn">Hide Poster</button>
+    <button class="effect-btn" id="showBtn">Show Poster</button>
+    <button class="effect-btn" id="toggleBtn">Toggle Poster</button>
+    <button class="effect-btn" id="animateBtn">Animate Poster</button>
+</div>
+
+<script>
+    function changeMovie(movie) {
+
+        const image = document.getElementById("movieImage");
+        const title = document.getElementById("movieTitle");
+        const genre = document.getElementById("movieGenre");
+        const rating = document.getElementById("movieRating");
+
+        if(movie === "interstellar") {
+            image.src = "image3.png";
+            title.textContent = "Interstellar";
+            genre.textContent = "Genre: Sci-Fi / Adventure";
+            rating.textContent = "Rating: 8.6/10";
+        }
+
+        if(movie === "avatar") {
+            image.src = "image1.png";
+            title.textContent = "Avatar";
+            genre.textContent = "Genre: Sci-Fi / Adventure";
+            rating.textContent = "Rating: 10/10";
+        }
+
+        if(movie === "joker") {
+            image.src = "image2.png";
+            title.textContent = "Joker";
+            genre.textContent = "Genre: Crime / Drama";
+            rating.textContent = "Rating: 8.4/10";
+        }
+    }
+
+    $(document).ready(function(){
+
+        $("#hideBtn").click(function(){
+            $("#movieImage").fadeOut();
+        });
+
+        $("#showBtn").click(function(){
+            $("#movieImage").fadeIn();
+        });
+
+        $("#toggleBtn").click(function(){
+            $("#movieImage").slideToggle();
+        });
+
+        $("#animateBtn").click(function(){
+            $("#movieImage").animate({
+                width: "90%",
+                opacity: 0.7
+            }, 500).animate({
+                width: "100%",
+                opacity: 1
+            }, 500);
+        });
+
+    });
+</script>
+</body>
+</html>
